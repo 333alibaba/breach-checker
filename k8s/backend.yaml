@@ -16,6 +16,14 @@ spec:
         - name: backend
           image: breach-checker-backend:lab10
           imagePullPolicy: Never
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
           env:
             - name: REDIS_HOST
               value: redis
@@ -34,6 +42,13 @@ spec:
                 secretKeyRef: { name: breach-checker, key: POSTGRES_PASSWORD }
           ports:
             - containerPort: 5000
+      
+      volumes:
+        - name: tmp
+          emptyDir:
+            medium: Memory
+
+
 ---
 apiVersion: v1
 kind: Service
