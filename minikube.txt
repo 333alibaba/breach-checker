@@ -1,0 +1,6 @@
+minikube start
+eval $(minikube docker-env)
+kubectl config current-context
+
+#drugie okno 
+kubectl port-forward svc/frontend 8080:8080
